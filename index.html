@@ -233,7 +233,7 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       border-top: 1px solid rgba(255,255,255,0.18);
       padding-top: 22px;
@@ -292,7 +292,7 @@
       outline: none;
     }
 
-    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .cat-card { position: relative; height: 265px; border-radius: 18px; overflow: hidden; cursor: pointer; border: 1px solid var(--glass-border); }
     .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .cat-card:hover img { transform: scale(1.08); }
@@ -347,7 +347,6 @@
       color: #0b111a;
     }
 
-    /* Dedicated full screen view opened when clicking any category card */
     .category-page-view {
       position: fixed;
       inset: 0;
@@ -393,71 +392,6 @@
     .properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
     .prop-card { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
     .prop-card:hover { transform: translateY(-5px); border-color: var(--accent-gold); }
-
-    .workshop-full-card {
-      grid-column: 1 / -1;
-      width: 100%;
-      border-radius: 22px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .workshop-full-card:hover {
-      border-color: var(--accent-gold);
-    }
-    .workshop-text-block {
-      width: 100%;
-    }
-    .workshop-text-block h3 {
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
-    }
-    .workshop-text-block p {
-      color: var(--text-main);
-      font-size: 1rem;
-      line-height: 1.8;
-      white-space: pre-line;
-    }
-    .workshop-pair-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      width: 100%;
-    }
-    .workshop-photo-trigger {
-      position: relative;
-      width: 100%;
-      height: min(56vh, 460px);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      border: 1px solid var(--glass-border);
-      background: #090f1a;
-    }
-    .workshop-photo-trigger:hover {
-      border-color: var(--accent-gold);
-    }
-    .workshop-photo-trigger img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .workshop-photo-badge {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(11, 17, 26, 0.86);
-      color: #fff;
-      border: 1px solid var(--accent-gold);
-      padding: 5px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
 
     .prop-img-wrap { position: relative; height: 205px; overflow: hidden; cursor: pointer; }
     .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -559,13 +493,10 @@
     @media (max-width: 768px) {
       .search-box { grid-template-columns: 1fr; padding: 18px; }
       .hero { padding: 95px 4% 45px; }
-      .hero-categories { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .hero-categories { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .cat-card { height: 220px; }
 
       .properties-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .workshop-full-card { padding: 16px; gap: 14px; }
-      .workshop-pair-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .workshop-photo-trigger { height: 195px; }
       .prop-img-wrap { height: 138px; }
       .prop-body { padding: 10px; }
       .prop-title { font-size: 0.9rem; }
@@ -599,7 +530,7 @@
     <div class="hero-content">
       <span class="hero-badge" data-i18n="heroBadge">إنجاز • ENJAZ REAL ESTATE</span>
       <h1 data-i18n="heroTitle">عقارك المناسب يبدأ من هنا</h1>
-      <p data-i18n="heroDesc">اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر، ورشات، وعقارات مميزة بواجهة عصرية وسهلة.</p>
+      <p data-i18n="heroDesc">اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر وعقارات مميزة بواجهة عصرية وسهلة.</p>
       <div class="hero-actions">
         <a href="#properties" class="btn-primary" data-i18n="btnExplore">استكشف الموقع ←</a>
         <a href="#contact" class="btn-outline" data-i18n="btnListProp">اعرض عقارك</a>
@@ -619,10 +550,6 @@
         <span data-i18n="catPlots">محاضر</span>
         <span>→</span>
       </div>
-      <div class="hero-cat-pill" onclick="goToCategoryCard('card-workshops')">
-        <span data-i18n="catWorkshops">ورشات</span>
-        <span>→</span>
-      </div>
     </div>
   </section>
 
@@ -635,7 +562,6 @@
           <option value="بيع" data-i18n="catSale">بيع</option>
           <option value="إيجار" data-i18n="catRent">إيجار</option>
           <option value="محاضر" data-i18n="catPlots">محاضر</option>
-          <option value="ورشات" data-i18n="catWorkshops">ورشات</option>
         </select>
       </div>
       <button class="btn-primary" style="width:100%;" onclick="applySearch()" data-i18n="btnSearch">بحث الآن</button>
@@ -675,15 +601,6 @@
           <div class="cat-browse-cta" data-i18n="browseCardsCta">تصفح البطاقات ←</div>
         </div>
       </div>
-      <div class="cat-card" id="card-workshops" onclick="openCategoryPage('type', 'ورشات')">
-        <span class="cat-count-badge" id="count-workshops">0 بطاقة</span>
-        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="ورشات">
-        <div class="cat-overlay">
-          <h3 data-i18n="catWorkshops">ورشات</h3>
-          <span data-i18n="descWorkshops">أعمال وورشات ومقرات عمل</span>
-          <div class="cat-browse-cta" data-i18n="browseCardsCta">تصفح البطاقات ←</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -717,7 +634,7 @@
     <div class="about-box glass">
       <h2 style="color: var(--accent-gold); margin-bottom: 12px;" data-i18n="aboutTitle">إنجاز.. رؤيتك لعقار أفضل</h2>
       <p style="color: var(--text-muted); font-size: 1.05rem;" data-i18n="aboutDesc">
-        منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر والورشات، بتجربة سريعة ومباشرة عبر واتساب.
+        منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر، بتجربة سريعة ومباشرة عبر واتساب.
       </p>
     </div>
   </section>
@@ -775,7 +692,6 @@
         <a href="#properties" onclick="openCategoryPage('purpose', 'بيع')" data-i18n="catSale">بيع</a>
         <a href="#properties" onclick="openCategoryPage('purpose', 'إيجار')" data-i18n="catRent">إيجار</a>
         <a href="#properties" onclick="openCategoryPage('type', 'محاضر')" data-i18n="catPlots">محاضر</a>
-        <a href="#properties" onclick="openCategoryPage('type', 'ورشات')" data-i18n="catWorkshops">ورشات</a>
         <a href="#contact" data-i18n="btnListProp">اعرض عقارك</a>
       </div>
     </div>
@@ -856,18 +772,15 @@
     };
 
     window.buildPropertyWaUrl = function(item) {
-      const isWorkshop = item.isWorkshop || item.type === "ورشات";
       const displayPrice = window.formatRentPrice(item);
-      const text = isWorkshop
-        ? `مرحباً إنجاز، أستفسر عن قسم الورشات:\n• العنوان: ${item.title}`
-        : `مرحباً إنجاز العقارية، أرغب بالاستفسار عن هذا العقار:\n• العقار: ${item.title}\n• النوع: ${item.type} (${item.purpose})\n• المنطقة: ${item.location}\n• السعر: ${displayPrice}`;
+      const text = `مرحباً إنجاز العقارية، أرغب بالاستفسار عن هذا العقار:\n• العقار: ${item.title}\n• النوع: ${item.type} (${item.purpose})\n• المنطقة: ${item.location}\n• السعر: ${displayPrice}`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     };
 
     async function trackVisitor() {
       try {
-        if (!sessionStorage.getItem('enjaz_counted_v17')) {
-          sessionStorage.setItem('enjaz_counted_v17', 'true');
+        if (!sessionStorage.getItem('enjaz_counted_v18')) {
+          sessionStorage.setItem('enjaz_counted_v18', 'true');
           await setDoc(doc(db, "settings", "stats"), { visitors: increment(1) }, { merge: true });
         }
       } catch (e) {}
@@ -882,7 +795,6 @@
       const saleCount = allProperties.filter(p => p.purpose === "بيع").length;
       const rentCount = allProperties.filter(p => p.purpose === "إيجار").length;
       const plotsCount = allProperties.filter(p => p.type === "محاضر").length;
-      const workCount = allProperties.filter(p => p.type === "ورشات" || p.isWorkshop).length;
 
       const formatCount = (n) => {
         if (lang === 'en') return `${n} Listings`;
@@ -892,7 +804,6 @@
       document.getElementById("count-sale").textContent = formatCount(saleCount);
       document.getElementById("count-rent").textContent = formatCount(rentCount);
       document.getElementById("count-plots").textContent = formatCount(plotsCount);
-      document.getElementById("count-workshops").textContent = formatCount(workCount);
     }
 
     function buildCardsHtml(list) {
@@ -902,41 +813,9 @@
       }
 
       return list.map(item => {
-        const isWorkshop = item.isWorkshop || item.type === "ورشات";
         const waLink = window.buildPropertyWaUrl(item);
         const safeItem = JSON.stringify(item).replace(/'/g, "&#39;");
-        const imgs = Array.isArray(item.images) && item.images.length ? item.images : [item.image];
         const cardPrice = window.formatRentPrice(item);
-
-        if (isWorkshop) {
-          const shownPhotos = imgs.slice(0, 2);
-          const extraCount = imgs.length - 2;
-          return `
-            <div class="workshop-full-card glass">
-              <div class="workshop-text-block">
-                <h3>${item.title}</h3>
-                <p>${item.description || ''}</p>
-              </div>
-              <div class="workshop-pair-grid">
-                ${shownPhotos.map((src, idx) => `
-                  <div class="workshop-photo-trigger" onclick='openPhotoGallery(${safeItem}, ${idx})'>
-                    <img src="${src}" alt="${item.title}">
-                    <span class="workshop-photo-badge">
-                      ${idx === 1 && extraCount > 0
-                        ? (lang === 'ar' ? `+${extraCount} صور • اضغط للتقليب` : `+${extraCount} more • Slide`)
-                        : (lang === 'ar' ? `صورة ${idx + 1} • اضغط لفتح وتقليب` : `Photo ${idx + 1} • Slide`)}
-                    </span>
-                  </div>
-                `).join("")}
-              </div>
-              <div>
-                <a href="${waLink}" target="_blank" class="btn-card-wa" style="width:100%;">
-                  💬 ${lang === 'ar' ? 'تواصل واتساب' : 'WhatsApp'}
-                </a>
-              </div>
-            </div>
-          `;
-        }
 
         return `
           <div class="prop-card glass">
@@ -977,6 +856,7 @@
       const liveItems = [];
       snapshot.forEach((docSnap) => {
         const data = docSnap.data();
+        if (data.type === "ورشات" || data.isWorkshop) return;
         const imgs = Array.isArray(data.images) && data.images.length
           ? data.images
           : (data.image ? [data.image] : ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80']);
@@ -1009,7 +889,7 @@
 
     function renderCategoryPageContent(field, value) {
       const lang = document.documentElement.lang;
-      const filtered = allProperties.filter(p => p[field] === value || (value === "ورشات" && p.isWorkshop));
+      const filtered = allProperties.filter(p => p[field] === value);
       document.getElementById("catPageTitle").textContent = value;
       document.getElementById("catPageSub").textContent = lang === 'ar'
         ? `قسم ${value} • ${filtered.length} بطاقة متاحة`
@@ -1136,40 +1016,40 @@
 
     const i18n = {
       ar: {
-        brandName: "إنجاز", catSale: "بيع", catRent: "إيجار", catPlots: "محاضر", catWorkshops: "ورشات",
+        brandName: "إنجاز", catSale: "بيع", catRent: "إيجار", catPlots: "محاضر",
         btnListProp: "اعرض عقارك", btnBack: "رجوع", heroBadge: "إنجاز • ENJAZ REAL ESTATE",
         heroTitle: "عقارك المناسب يبدأ من هنا",
-        heroDesc: "اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر، ورشات، وعقارات مميزة بواجهة عصرية وسهلة.",
+        heroDesc: "اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر وعقارات مميزة بواجهة عصرية وسهلة.",
         btnExplore: "استكشف الموقع ←", lblPurpose: "نوع العملية", optAll: "الكل (بيع وإيجار)",
         lblType: "نوع العقار", optAllTypes: "الكل",
         lblRegion: "المنطقة", phRegion: "ابحث باسم المنطقة...", btnSearch: "بحث الآن",
         secCatTitle: "أقسام العقارات", secCatSub: "اضغط على أي كرت لتصفح بطاقات البيوت والعروض المتوفرة بداخله",
         browseCardsCta: "تصفح البطاقات ←",
         descSale: "عروض التملك والبيع المباشر", descRent: "خيارات إيجار شهرية ومميزة",
-        descPlots: "محاضر جاهزة للاستثمار والبناء", descWorkshops: "أعمال وورشات ومقرات عمل",
+        descPlots: "محاضر جاهزة للاستثمار والبناء",
         secPropTitle: "العقارات المتاحة", secPropSub: "تصفح العروض المضافة من لوحة الإدارة", tabAll: "الكل",
         loading: "جاري تحميل العقارات...", aboutTitle: "إنجاز.. رؤيتك لعقار أفضل",
-        aboutDesc: "منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر والورشات، بتجربة سريعة ومباشرة عبر واتساب.",
+        aboutDesc: "منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر، بتجربة سريعة ومباشرة عبر واتساب.",
         contactSub: "أدخل بياناتك وتفاصيل العقار وسيتم إرسالها مباشرة إلى واتساب إنجاز",
         lblName: "الاسم الكامل", lblPhone: "رقم الهاتف", lblMsg: "تفاصيل العقار / المنطقة / السعر",
         btnSendWa: "💬 إرسال عبر واتساب", navHome: "الرئيسية", btnWaInquire: "💬 تواصل واتساب",
         appTitle: "تطبيق إنجاز", installBtn: "تثبيت"
       },
       en: {
-        brandName: "ENJAZ", catSale: "Sale", catRent: "Rent", catPlots: "Plots", catWorkshops: "Workshops",
+        brandName: "ENJAZ", catSale: "Sale", catRent: "Rent", catPlots: "Plots",
         btnListProp: "List Property", btnBack: "Back", heroBadge: "ENJAZ REAL ESTATE",
         heroTitle: "Your Ideal Property Starts Here",
-        heroDesc: "Explore sale, rent, plots, and workshops with Enjaz.",
+        heroDesc: "Explore sale, rent, and plots with Enjaz.",
         btnExplore: "Explore Site →", lblPurpose: "Purpose", optAll: "All (Sale & Rent)",
         lblType: "Property Type", optAllTypes: "All",
         lblRegion: "Location", phRegion: "Search area...", btnSearch: "Search Now",
         secCatTitle: "Property Sections", secCatSub: "Tap any card to browse available homes and listings inside",
         browseCardsCta: "Browse Cards →",
         descSale: "Direct purchase listings", descRent: "Monthly rental options",
-        descPlots: "Investment & building plots", descWorkshops: "Crew & workshop spaces",
+        descPlots: "Investment & building plots",
         secPropTitle: "Available Listings", secPropSub: "Latest listings from Enjaz admin", tabAll: "All",
         loading: "Loading listings...", aboutTitle: "Enjaz.. Your Vision for Real Estate",
-        aboutDesc: "Enjaz platform for sale, rent, plots, and workshops with direct WhatsApp contact.",
+        aboutDesc: "Enjaz platform for sale, rent, and plots with direct WhatsApp contact.",
         contactSub: "Enter property details to send directly via WhatsApp",
         lblName: "Full Name", lblPhone: "Phone Number", lblMsg: "Property Details / Area / Price",
         btnSendWa: "💬 Send via WhatsApp", navHome: "Home", btnWaInquire: "💬 WhatsApp",
